@@ -12,12 +12,8 @@ from pydantic import BaseModel
 import os
 from pathlib import Path
 
-# Import our custom services (to be implemented)
-# from services.face_detection import FaceDetectionService
-# from services.feature_extraction import FeatureExtractionService
-# from services.matching import MatchingService
-# from services.crawling import CrawlingService
-# from services.reporting import ReportingService
+# Import our integrated system
+from services import system
 
 app = FastAPI(
     title="Image/Video Leak Detection API",
@@ -82,30 +78,29 @@ async def upload_protected_images(
 ):
     """
     Upload images/videos that the user wants to protect.
-    Implements Step 1: Ingest & canonicalize "originals"
+    Implements Steps 1-4: Complete processing pipeline
     """
     try:
-        # TODO: Implement image ingestion
-        # - Save files securely
-        # - Extract video keyframes
-        # - Generate embeddings
-        # - Store in vector database
-        
-        processed_files = []
+        # Prepare file data for processing
+        file_data = []
         for file in files:
             # Basic file validation
             if not file.content_type.startswith(('image/', 'video/')):
                 raise HTTPException(status_code=400, detail=f"Invalid file type: {file.content_type}")
             
-            processed_files.append({
-                "filename": file.filename,
-                "content_type": file.content_type,
-                "status": "processed"
+            content = await file.read()
+            file_data.append({
+                'filename': file.filename,
+                'content': content,
+                'content_type': file.content_type
             })
+        
+        # Process through integrated system (Steps 1-4)
+        results = await system.process_user_upload(user_id, file_data)
         
         return {
             "message": f"Successfully processed {len(files)} files for user {user_id}",
-            "files": processed_files
+            "results": results
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -138,21 +133,16 @@ async def face_verification(
 async def start_scan(scan_request: ScanRequest):
     """
     Start scanning for leaked images across platforms.
-    Implements Steps 5-8: Crawling, matching, scoring
+    Implements Steps 5-10: Complete leak detection pipeline
     """
     try:
-        # TODO: Implement scanning logic
-        # - Start crawling specified platforms
-        # - Compare against user's protected images
-        # - Apply multi-signal verification
-        # - Generate risk scores
+        # Start scan through integrated system
+        scan_data = await system.start_leak_scan(
+            user_id=scan_request.user_id,
+            platforms=scan_request.platforms if scan_request.platforms != ["all"] else None
+        )
         
-        return {
-            "scan_id": f"scan_{scan_request.user_id}_001",
-            "status": "started",
-            "platforms": scan_request.platforms,
-            "continuous_monitoring": scan_request.continuous_monitoring
-        }
+        return scan_data
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -163,37 +153,11 @@ async def get_scan_results(scan_id: str):
     Returns matches with risk categorization.
     """
     try:
-        # TODO: Implement results retrieval
-        # Mock data for now
-        mock_results = [
-            MatchResult(
-                url="https://example.com/suspicious-image.jpg",
-                platform="social_media_x",
-                confidence_score=0.85,
-                risk_level="Critical",
-                thumbnail_url="https://example.com/thumb.jpg",
-                found_at="2024-01-02T10:30:00Z",
-                evidence={
-                    "face_match_confidence": 0.89,
-                    "perceptual_hash_distance": 3,
-                    "metadata_match": True,
-                    "ocr_text_match": False
-                }
-            )
-        ]
-        
-        return {
-            "scan_id": scan_id,
-            "status": "completed",
-            "total_matches": len(mock_results),
-            "risk_summary": {
-                "critical": 1,
-                "high": 0,
-                "normal": 0,
-                "info": 0
-            },
-            "matches": mock_results
-        }
+        # Get results through integrated system
+        results = await system.get_scan_progress(scan_id)
+        return results
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -207,17 +171,9 @@ async def generate_removal_report(
     Implements Step 9: Reporting & removal assistance
     """
     try:
-        # TODO: Implement report generation
-        # - Generate platform-specific removal requests
-        # - Compile evidence packages
-        # - Create PDF reports
-        
-        return {
-            "report_id": f"report_{user_id}_001",
-            "removal_requests": len(match_urls),
-            "evidence_package_url": f"/api/v1/download-evidence/{user_id}_001",
-            "status": "generated"
-        }
+        # Generate report through integrated system
+        report_data = await system.generate_report(user_id, match_urls)
+        return report_data
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -228,16 +184,27 @@ async def get_monitoring_status(user_id: str):
     Implements Step 10: Monitoring & maintenance
     """
     try:
-        # TODO: Implement monitoring status
+        # Get monitoring status (placeholder - would use monitoring service)
         return {
             "user_id": user_id,
             "monitoring_active": True,
             "last_scan": "2024-01-02T08:00:00Z",
             "next_scan": "2024-01-03T08:00:00Z",
             "protected_images": 5,
-            "platforms_monitored": ["reddit", "twitter", "public_forums"],
+            "platforms_monitored": ["reddit", "youtube", "public_forums"],
             "total_matches_found": 1
         }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/v1/system/status")
+async def get_system_status():
+    """
+    Get complete system status and health metrics.
+    """
+    try:
+        status = await system.get_system_status()
+        return status
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
