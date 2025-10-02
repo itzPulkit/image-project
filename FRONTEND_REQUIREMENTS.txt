@@ -1,0 +1,569 @@
+===============================================================================
+AI-POWERED IMAGE/VIDEO LEAK DETECTION SYSTEM - FRONTEND REQUIREMENTS
+===============================================================================
+Generated: 2025-10-01 23:11:37 UTC
+System: React TypeScript Frontend with Material-UI
+
+===============================================================================
+📁 PROJECT STRUCTURE
+===============================================================================
+
+frontend/
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── public/
+│   ├── index.html
+│   └── models/        # Face-API.js models (8 files total)
+│       ├── face_expression_model-shard1
+│       ├── face_expression_model-weights_manifest.json
+│       ├── face_landmark_68_model-shard1
+│       ├── face_landmark_68_model-weights_manifest.json
+│       ├── face_recognition_model-shard1
+│       ├── face_recognition_model-weights_manifest.json
+│       ├── tiny_face_detector_model-shard1
+│       └── tiny_face_detector_model-weights_manifest.json
+├── src/
+│   ├── index.tsx     # App entry point
+│   ├── index.css     # Global styles
+│   ├── App.tsx       # Main app component
+│   └── components/   # All React components
+│       ├── HomePage.tsx
+│       ├── FaceVerification.tsx
+│       ├── ImageUpload.tsx
+│       ├── Dashboard.tsx
+│       └── ScanResults.tsx
+
+===============================================================================
+📦 PACKAGE.JSON DEPENDENCIES
+===============================================================================
+
+{
+  "name": "image-leak-detector-frontend",
+  "version": "1.0.0",
+  "description": "React frontend for Image/Video Leak Detection System",
+  "private": true,
+  "dependencies": {
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^14.5.1",
+    "@types/jest": "^27.5.2",
+    "@types/node": "^16.18.59",
+    "@types/react": "^18.2.37",
+    "@types/react-dom": "^18.2.15",
+    "axios": "^1.6.0",
+    "face-api.js": "^0.22.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.18.0",
+    "react-scripts": "5.0.1",
+    "react-webcam": "^7.1.1",
+    "styled-components": "^6.1.1",
+    "typescript": "^4.9.5",
+    "web-vitals": "^2.1.4",
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
+    "@mui/material": "^5.14.18",
+    "@mui/icons-material": "^5.14.18",
+    "d3": "^7.8.5",
+    "mermaid": "^10.6.1",
+    "chart.js": "^4.4.0",
+    "react-chartjs-2": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.3"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "proxy": "http://localhost:8000"
+}
+
+===============================================================================
+🔧 TSCONFIG.JSON CONFIGURATION
+===============================================================================
+
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "es6",
+      "es2015",
+      "es2017"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "src"
+  ]
+}
+
+===============================================================================
+🎨 DESIGN SYSTEM & THEMING
+===============================================================================
+
+DARK THEME CONFIGURATION:
+- Mode: 'dark'
+- Primary Color: '#00bcd4' (Cyan)
+- Secondary Color: '#ff5722' (Deep orange for alerts)
+- Background Default: '#0a0a0a'
+- Background Paper: '#1a1a1a'
+
+TYPOGRAPHY:
+- Font Family: 'Roboto Mono', 'Roboto', 'Helvetica', 'Arial', sans-serif
+- H4 Weight: 600, Color: '#00bcd4'
+
+GOOGLE FONTS (in public/index.html):
+- Roboto: 300,400,500,700
+- Roboto Mono: 300,400,500,700
+- Material Icons
+
+===============================================================================
+🧩 CORE COMPONENTS SPECIFICATION
+===============================================================================
+
+1. APP.TSX - MAIN APPLICATION
+------------------------------
+Purpose: Root component with routing and theme provider
+Key Features:
+- BrowserRouter with 6 routes
+- Material-UI ThemeProvider with dark theme
+- AppBar with navigation and branding
+- Container layout with responsive design
+
+Routes:
+- "/" → HomePage
+- "/verify" → FaceVerification  
+- "/upload" → ImageUpload
+- "/dashboard" → Dashboard
+- "/scan-results/:scanId" → ScanResults
+- "/reports" → Placeholder component
+
+Dependencies:
+- React Router DOM
+- Material-UI (ThemeProvider, CssBaseline, AppBar, Container)
+- Custom dark theme configuration
+
+2. HOMEPAGE.TSX - LANDING PAGE
+------------------------------
+Purpose: Marketing page with feature overview and navigation
+Key Features:
+- Hero section with title and CTAs
+- Feature grid (5 cards showing pipeline steps 0-10)
+- Risk assessment levels with color coding
+- Platform coverage list
+- AI technology stack overview
+- Call-to-action buttons
+
+UI Components:
+- MUI Grid system (12-column responsive)
+- Cards with hover effects (transform + shadow)
+- Chips for step indicators and risk levels
+- Lists with Material Icons
+- Typography hierarchy (H2, H5, Body1, Body2)
+
+Interactive Elements:
+- Navigation buttons to /verify and /dashboard
+- Clickable feature cards routing to different pages
+- Responsive flexbox layouts
+
+3. FACEVERIFICATION.TSX - LIVENESS DETECTION
+--------------------------------------------
+Purpose: Secure face verification with anti-spoofing
+Key Features:
+- Face-API.js model loading with progress indicator
+- Webcam integration using react-webcam
+- Real-time face detection with canvas overlay
+- Multi-step liveness challenges (4 challenges)
+- Progress tracking with stepper component
+- Face descriptor extraction for backend API
+
+AI Implementation:
+- TinyFaceDetector for performance
+- Face landmarks (68 points)
+- Face recognition descriptors
+- Expression detection for liveness
+- Canvas-based visualization overlay
+
+Liveness Challenges:
+1. Look straight at camera (face detection)
+2. Blink eyes (expression analysis)
+3. Turn head left (landmark analysis)
+4. Turn head right (landmark analysis)
+
+Technical Requirements:
+- Camera permission handling
+- Model loading from /public/models/
+- Canvas rendering synchronized with video
+- Interval-based detection loop
+- Progress scoring and completion logic
+
+4. IMAGEUPLOAD.TSX - FILE UPLOAD & PROCESSING
+---------------------------------------------
+Purpose: Drag-and-drop file upload with processing pipeline
+Key Features:
+- Drag and drop zone with visual feedback
+- Multi-file selection and processing
+- File type validation (images and videos)
+- Upload progress tracking with status chips
+- Feature extraction simulation
+- Processing summary with statistics
+
+UI Components:
+- Styled DropZone with theme integration
+- File list with individual status tracking
+- Progress indicators (Linear and Circular)
+- Status chips (uploading, processing, completed, error)
+- Feature summary chips (faces detected, embeddings, indexed)
+
+File Processing Flow:
+1. File validation (images/videos only)
+2. FormData creation with user_id
+3. API call to /api/v1/upload-protected-images
+4. Progress simulation and status updates
+5. Feature extraction results display
+6. Navigation to dashboard on completion
+
+Error Handling:
+- File type validation with user feedback
+- Upload failure handling with retry option
+- Processing error display with details
+- Network error management
+
+5. DASHBOARD.TSX - CONTROL CENTER
+---------------------------------
+Purpose: Main monitoring and control interface
+Key Features:
+- System statistics cards (4 KPI metrics)
+- Active scan monitoring with real-time updates
+- Completed scan results with match summaries
+- Quick action sidebar for navigation
+- Scan management (start, stop, view results)
+
+Statistics Cards:
+1. Protected Images count
+2. Faces Indexed count
+3. Active Scans count
+4. Total Matches count (with warning color)
+
+Active Scan Management:
+- Real-time progress updates via setInterval
+- Platform chips showing scan coverage
+- Progress bars with percentage completion
+- Stop scan functionality
+- Scan status tracking (running, completed, failed)
+
+UI Components:
+- Grid layout with responsive breakpoints
+- Progress monitoring with LinearProgress
+- Dialog for starting new scans
+- List components for quick actions
+- Recent matches preview cards
+
+API Integration:
+- GET /api/v1/system/status for statistics
+- POST /api/v1/scan for starting scans
+- Real-time progress simulation
+
+6. SCANRESULTS.TSX - MATCH ANALYSIS
+-----------------------------------
+Purpose: Detailed analysis of leak detection results
+Key Features:
+- Comprehensive match results table
+- Evidence breakdown and visualization
+- Risk level classification with icons
+- Bulk selection for removal reports
+- Match verification and false positive marking
+- Removal report generation
+
+Match Data Structure:
+- Source URL and platform
+- Confidence score (0-1)
+- Risk level (Critical, High, Normal, Info)
+- Evidence metrics (face matches, CLIP similarity, hash distance)
+- Verification status and false positive flags
+- Context text and thumbnails
+
+Table Features:
+- Sortable columns with Material-UI Table
+- Checkbox selection (individual and bulk)
+- Action buttons (view, verify, flag)
+- Evidence tooltips with detailed metrics
+- Risk level color coding and icons
+
+Report Generation:
+- Selected matches validation
+- POST /api/v1/generate-removal-report
+- Progress dialog with loading states
+- Success/error handling
+
+===============================================================================
+🔌 API INTEGRATION ENDPOINTS
+===============================================================================
+
+Backend API Base URL: http://localhost:8000 (via proxy)
+
+1. POST /api/v1/upload-protected-images
+   Purpose: Upload images/videos for protection
+   Body: FormData with user_id and files
+   Response: Processing results with face detection stats
+
+2. POST /api/v1/scan  
+   Purpose: Start new leak detection scan
+   Body: { user_id, platforms[], continuous_monitoring }
+   Response: { scan_id, platforms, status }
+
+3. GET /api/v1/system/status
+   Purpose: Get system statistics and health
+   Response: { statistics: { vector_index: { total_images, total_face_embeddings }}}
+
+4. POST /api/v1/generate-removal-report
+   Purpose: Generate legal removal request templates
+   Body: { user_id, match_urls[] }
+   Response: Report generation confirmation
+
+===============================================================================
+🎯 KEY FEATURES IMPLEMENTATION
+===============================================================================
+
+STATE MANAGEMENT:
+- React Hooks: useState, useEffect, useCallback, useRef
+- Local component state (no Redux/Context API)
+- Derived state calculations
+- Effect cleanup for intervals and API calls
+
+REAL-TIME FEATURES:
+- Face detection loop with setInterval (1000ms)
+- Scan progress updates with setInterval (2000ms)
+- Canvas synchronization with video stream
+- Dynamic UI updates based on state changes
+
+FILE HANDLING:
+- FormData for multipart uploads
+- File type validation (startsWith 'image/' or 'video/')
+- Progress tracking with percentage calculation
+- Error handling for unsupported formats
+
+SECURITY FEATURES:
+- Liveness detection with multiple challenges
+- Face descriptor generation for identity verification
+- Secure file processing indication
+- Anti-spoofing measures
+
+===============================================================================
+📱 RESPONSIVE DESIGN REQUIREMENTS
+===============================================================================
+
+BREAKPOINT SYSTEM (Material-UI):
+- xs: 0px (mobile)
+- sm: 600px (tablet)
+- md: 960px (desktop)
+- lg: 1280px (large desktop)
+
+RESPONSIVE PATTERNS:
+- Mobile-first design approach
+- Flexible Grid layouts with breakpoint props
+- Responsive typography scaling
+- Touch-friendly button sizes (minimum 44px)
+- Flexible card layouts
+
+ACCESSIBILITY:
+- Material-UI built-in accessibility features
+- Proper ARIA labels and roles
+- Keyboard navigation support
+- Color contrast compliance (dark theme)
+- Screen reader compatibility
+
+===============================================================================
+🚀 PERFORMANCE OPTIMIZATIONS
+===============================================================================
+
+FACE-API.JS OPTIMIZATION:
+- TinyFaceDetector for better performance
+- Model loading with progress indication
+- Canvas rendering optimization
+- Detection interval management (1s intervals)
+
+REACT OPTIMIZATION:
+- useCallback for expensive functions
+- useEffect dependency arrays
+- Component memoization where needed
+- Efficient re-rendering patterns
+
+FILE PROCESSING:
+- Chunked upload simulation
+- Progress feedback during processing
+- Error boundary implementation
+- Memory management for large files
+
+===============================================================================
+🎨 UI/UX DESIGN PATTERNS
+===============================================================================
+
+VISUAL HIERARCHY:
+- Clear typography scale (H2 > H4 > H5 > Body1 > Body2 > Caption)
+- Consistent spacing using theme.spacing()
+- Color-coded status indicators
+- Progressive disclosure of information
+
+INTERACTION PATTERNS:
+- Hover effects with smooth transitions
+- Loading states for all async operations
+- Confirmation dialogs for destructive actions
+- Toast notifications for feedback
+
+STATUS INDICATORS:
+- Color-coded chips for different states
+- Progress bars for long-running operations
+- Icons paired with text labels
+- Consistent status color scheme
+
+RISK LEVEL COLOR CODING:
+- Critical: error (red)
+- High: warning (orange)  
+- Normal: info (blue)
+- Info: success (green)
+
+===============================================================================
+🔒 SECURITY CONSIDERATIONS
+===============================================================================
+
+FACE VERIFICATION:
+- Multi-challenge liveness detection
+- Face descriptor generation (128/512 dimensions)
+- Anti-spoofing with expression and movement detection
+- Secure model loading from trusted sources
+
+DATA HANDLING:
+- Client-side file validation
+- Secure FormData transmission
+- No sensitive data storage in localStorage
+- Proper error message sanitization
+
+API SECURITY:
+- HTTPS enforcement (production requirement)
+- Proper error handling without data leakage
+- Input validation before API calls
+- Secure authentication flow (user_id handling)
+
+===============================================================================
+🛠️ DEVELOPMENT ENVIRONMENT
+===============================================================================
+
+REQUIRED SOFTWARE:
+- Node.js 16+ (for React 18 compatibility)
+- npm or yarn package manager
+- Modern browser with camera support
+- TypeScript support in IDE
+
+DEVELOPMENT COMMANDS:
+- npm start: Start development server
+- npm run build: Build production bundle
+- npm test: Run test suite
+- npm run eject: Eject from Create React App
+
+BROWSER REQUIREMENTS:
+- Chrome 90+ (recommended for WebRTC)
+- Firefox 88+
+- Safari 14+
+- Edge 90+
+- Camera and microphone permissions
+
+===============================================================================
+📋 TESTING REQUIREMENTS
+===============================================================================
+
+UNIT TESTING:
+- React Testing Library for component tests
+- Jest for test runner and assertions
+- User event testing for interactions
+- Component rendering and prop testing
+
+INTEGRATION TESTING:
+- Face detection workflow testing
+- File upload flow testing
+- API integration mocking
+- Router navigation testing
+
+E2E TESTING (Optional):
+- Camera permission testing
+- Full user workflow testing
+- Cross-browser compatibility
+- Performance testing with large files
+
+===============================================================================
+🚀 DEPLOYMENT CONSIDERATIONS
+===============================================================================
+
+BUILD OPTIMIZATION:
+- Production build with npm run build
+- Static asset optimization
+- Code splitting (automatic with Create React App)
+- Bundle size analysis
+
+HOSTING REQUIREMENTS:
+- Static file serving capability
+- HTTPS support for camera access
+- Proper MIME type configuration
+- Gzip compression support
+
+ENVIRONMENT CONFIGURATION:
+- API base URL configuration
+- Model loading path configuration
+- Error tracking integration
+- Analytics integration
+
+===============================================================================
+🔍 TROUBLESHOOTING GUIDE
+===============================================================================
+
+COMMON ISSUES:
+
+1. Camera Access Denied:
+   - Ensure HTTPS in production
+   - Check browser permissions
+   - Verify WebRTC support
+
+2. Face-API Models Not Loading:
+   - Check /public/models/ folder structure
+   - Verify model file integrity
+   - Check network requests in DevTools
+
+3. File Upload Failures:
+   - Validate file types and sizes
+   - Check backend endpoint availability
+   - Verify FormData construction
+
+4. Build Errors:
+   - Ensure all dependencies are installed
+   - Check TypeScript configuration
+   - Verify import paths and exports
+
+===============================================================================
+END OF REQUIREMENTS DOCUMENT
+===============================================================================
+
+This document contains all necessary information to rebuild the frontend
+externally while maintaining the same functionality, design, and user experience.
+
+For questions or clarifications, refer to the original implementation files
+or the AI-powered leak detection system documentation.
+
+Last Updated: 2025-10-01 23:11:37 UTC
