@@ -12,7 +12,10 @@ from pydantic import BaseModel
 import os
 from pathlib import Path
 
-# Import our integrated system
+# Import our integrated system  
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from services import system
 
 app = FastAPI(

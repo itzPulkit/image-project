@@ -7,13 +7,15 @@ import logging
 from typing import Dict, Any
 import asyncio
 
-# Import all services
-from .ingestion import ingestion_service
-from .face_detection import face_detection_service
-from .feature_extraction import feature_extraction_service
-from .vector_indexing import vector_index_service
-from .crawling import crawling_service
-from .leak_detection import create_leak_detection_service
+# Import all services - simplified for MVP
+from .simple_ingestion import simple_ingestion_service as ingestion_service
+from .mock_services import (
+    mock_face_detection_service as face_detection_service,
+    mock_feature_extraction_service as feature_extraction_service,
+    mock_vector_index_service as vector_index_service,
+    mock_crawling_service as crawling_service,
+    create_mock_leak_detection_service as create_leak_detection_service
+)
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)

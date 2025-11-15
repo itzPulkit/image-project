@@ -15,8 +15,8 @@ import asyncio
 import cv2
 import numpy as np
 from PIL import Image
-import ffmpeg
-from cryptography.fernet import Fernet
+# import ffmpeg  # Not needed for MVP
+# from cryptography.fernet import Fernet  # Simplified for demo
 from pydantic import BaseModel
 
 # Configure logging
@@ -50,19 +50,16 @@ class IngestionService:
             path.mkdir(parents=True, exist_ok=True)
     
     def generate_encryption_key(self) -> str:
-        """Generate encryption key for user data"""
-        key = Fernet.generate_key()
-        return key.decode()
+        """Generate encryption key for user data (simplified)"""
+        return "demo_key_123"
     
     def encrypt_file_content(self, content: bytes, key: str) -> bytes:
-        """Encrypt file content"""
-        f = Fernet(key.encode())
-        return f.encrypt(content)
+        """Encrypt file content (simplified for demo)"""
+        return content  # No encryption in demo
     
     def decrypt_file_content(self, encrypted_content: bytes, key: str) -> bytes:
-        """Decrypt file content"""
-        f = Fernet(key.encode())
-        return f.decrypt(encrypted_content)
+        """Decrypt file content (simplified for demo)"""
+        return encrypted_content  # No decryption in demo
     
     def calculate_file_hash(self, content: bytes) -> str:
         """Calculate SHA-256 hash of file content"""

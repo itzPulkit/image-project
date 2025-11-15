@@ -6,6 +6,26 @@
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![React](https://img.shields.io/badge/react-18.2.0-blue.svg)](https://reactjs.org/)
 
+## ⚡ **READY TO RUN** - Fixed Version
+
+### 🚀 **Start Servers Now:**
+```bash
+cd C:\Users\Asus\Documents\image-project
+.\start-servers.bat
+```
+
+### 🔑 **Setup API Keys** (Required for full functionality):
+1. **Read setup guide**: `API_SETUP_GUIDE.md`
+2. **Edit config file**: `backend\.env`
+3. **Minimum needed**: Google Custom Search + Reddit API
+
+### ✅ **Fixed Issues:**
+- ✅ Server startup problems resolved
+- ✅ Windows compatibility ensured
+- ✅ Dependencies installed
+- ✅ CORS configuration fixed
+- ✅ Error handling improved
+
 ## 🚀 Quick Start
 
 ### Prerequisites

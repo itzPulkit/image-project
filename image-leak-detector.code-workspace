@@ -1,0 +1,326 @@
+{
+    "folders": [
+        {
+            "name": "🏠 Project Root",
+            "path": "./"
+        },
+        {
+            "name": "🔧 Backend (FastAPI)",
+            "path": "./backend"
+        },
+        {
+            "name": "🎨 Frontend (React)",
+            "path": "./frontend"
+        }
+    ],
+    "settings": {
+        "python.defaultInterpreterPath": "python",
+        "python.terminal.activateEnvironment": true,
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": true,
+        "python.linting.flake8Enabled": false,
+        "python.formatting.provider": "black",
+        "python.formatting.blackArgs": ["--line-length", "88"],
+        "terminal.integrated.cwd": "${workspaceFolder}",
+        "terminal.integrated.defaultProfile.windows": "PowerShell",
+        "typescript.preferences.includePackageJsonAutoImports": "auto",
+        "eslint.workingDirectories": ["frontend"],
+        "files.exclude": {
+            "**/node_modules": true,
+            "**/__pycache__": true,
+            "**/*.pyc": true,
+            "**/venv": true,
+            "**/.pytest_cache": true,
+            "**/build": true,
+            "**/dist": true,
+            "**/.git": true,
+            "**/.env": false
+        },
+        "search.exclude": {
+            "**/node_modules": true,
+            "**/venv": true,
+            "**/.pytest_cache": true,
+            "**/build": true,
+            "**/dist": true,
+            "**/.git": true
+        },
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit",
+            "source.fixAll.eslint": "explicit"
+        },
+        "files.associations": {
+            "*.py": "python",
+            "*.tsx": "typescriptreact",
+            "*.ts": "typescript"
+        }
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-python.python",
+            "ms-python.pylint",
+            "ms-python.black-formatter",
+            "ms-python.flake8",
+            "ms-python.autopep8",
+            "ms-toolsai.jupyter",
+            "bradlc.vscode-tailwindcss",
+            "esbenp.prettier-vscode",
+            "dbaeumer.vscode-eslint",
+            "ms-vscode.vscode-typescript-next",
+            "ms-vscode.vscode-json",
+            "redhat.vscode-yaml",
+            "christian-kohler.path-intellisense",
+            "formulahendry.auto-rename-tag",
+            "eamodio.gitlens",
+            "rangav.vscode-thunder-client",
+            "ms-vscode.powershell"
+        ]
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "🐍 FastAPI Backend (Development)",
+                "type": "python",
+                "request": "launch",
+                "module": "uvicorn",
+                "args": [
+                    "server:app",
+                    "--host",
+                    "127.0.0.1",
+                    "--port",
+                    "8000",
+                    "--reload"
+                ],
+                "cwd": "${workspaceFolder}/backend",
+                "console": "integratedTerminal",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}/backend"
+                },
+                "justMyCode": false
+            },
+            {
+                "name": "🐍 FastAPI Backend (Production)",
+                "type": "python",
+                "request": "launch",
+                "module": "uvicorn",
+                "args": [
+                    "server:app",
+                    "--host",
+                    "127.0.0.1",
+                    "--port",
+                    "8000"
+                ],
+                "cwd": "${workspaceFolder}/backend",
+                "console": "integratedTerminal",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}/backend"
+                },
+                "justMyCode": false
+            },
+            {
+                "name": "🔧 Minimal Server (Debug)",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/backend/minimal_server.py",
+                "cwd": "${workspaceFolder}/backend",
+                "console": "integratedTerminal",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}/backend"
+                },
+                "justMyCode": false
+            },
+            {
+                "name": "🧪 Test Server",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/backend/test_server.py",
+                "cwd": "${workspaceFolder}/backend",
+                "console": "integratedTerminal",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}/backend"
+                },
+                "justMyCode": false
+            }
+        ],
+        "compounds": [
+            {
+                "name": "🚀 Launch Full Stack Development",
+                "configurations": ["🐍 FastAPI Backend (Development)"]
+            }
+        ]
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "📦 Install Backend Dependencies",
+                "type": "shell",
+                "command": "pip",
+                "args": ["install", "-r", "requirements.txt"],
+                "options": {
+                    "cwd": "${workspaceFolder}/backend"
+                },
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "📦 Install Frontend Dependencies",
+                "type": "shell",
+                "command": "npm",
+                "args": ["install"],
+                "options": {
+                    "cwd": "${workspaceFolder}/frontend"
+                },
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "🐍 Start Backend Server",
+                "type": "shell",
+                "command": "python",
+                "args": ["-m", "uvicorn", "server:app", "--host", "127.0.0.1", "--port", "8000", "--reload"],
+                "options": {
+                    "cwd": "${workspaceFolder}/backend"
+                },
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "dedicated",
+                    "showReuseMessage": false
+                },
+                "isBackground": true,
+                "problemMatcher": []
+            },
+            {
+                "label": "⚛️ Start Frontend Server",
+                "type": "shell",
+                "command": "npm",
+                "args": ["start"],
+                "options": {
+                    "cwd": "${workspaceFolder}/frontend"
+                },
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "dedicated",
+                    "showReuseMessage": false
+                },
+                "isBackground": true,
+                "problemMatcher": []
+            },
+            {
+                "label": "🚀 Start Development Servers",
+                "dependsOrder": "parallel",
+                "dependsOn": [
+                    "🐍 Start Backend Server",
+                    "⚛️ Start Frontend Server"
+                ],
+                "group": {
+                    "kind": "build",
+                    "isDefault": true
+                }
+            },
+            {
+                "label": "🔧 Setup Project",
+                "dependsOrder": "sequence",
+                "dependsOn": [
+                    "📦 Install Backend Dependencies",
+                    "📦 Install Frontend Dependencies"
+                ],
+                "group": "build"
+            },
+            {
+                "label": "🧪 Test Backend",
+                "type": "shell",
+                "command": "python",
+                "args": ["-m", "pytest", "tests/", "-v"],
+                "options": {
+                    "cwd": "${workspaceFolder}/backend"
+                },
+                "group": "test",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "🧪 Test Frontend",
+                "type": "shell",
+                "command": "npm",
+                "args": ["test"],
+                "options": {
+                    "cwd": "${workspaceFolder}/frontend"
+                },
+                "group": "test",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "🎨 Format Backend Code",
+                "type": "shell",
+                "command": "python",
+                "args": ["-m", "black", ".", "--line-length", "88"],
+                "options": {
+                    "cwd": "${workspaceFolder}/backend"
+                },
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "🎨 Format Frontend Code",
+                "type": "shell",
+                "command": "npx",
+                "args": ["prettier", "--write", "src/**/*.{ts,tsx,js,jsx,json,css,md}"],
+                "options": {
+                    "cwd": "${workspaceFolder}/frontend"
+                },
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "🔍 Check Backend Health",
+                "type": "shell",
+                "command": "curl",
+                "args": ["http://127.0.0.1:8000/health"],
+                "group": "test",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            }
+        ]
+    }
+}

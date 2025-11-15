@@ -10,11 +10,12 @@ from typing import List, Dict, Optional, AsyncIterator, Set
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, quote
 import json
 import hashlib
 import time
 import random
+import base64
 
 import requests
 from bs4 import BeautifulSoup
@@ -25,6 +26,12 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import yt_dlp
 from urllib.robotparser import RobotFileParser
+
+# Import our configuration
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from config import get_search_engine_credentials, get_social_media_credentials
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -128,12 +135,156 @@ class PlatformCrawler:
         raise NotImplementedError
 
 
+class GoogleSearchCrawler(PlatformCrawler):
+    """Crawler using Google Custom Search API (FREE: 100 searches/day)"""
+    
+    def __init__(self, config: CrawlConfig):
+        super().__init__(config)
+        self.platform = "google_search"
+        self.credentials = get_search_engine_credentials()['google']
+    
+    async def crawl_images(self, search_query: str, max_results: int = 50) -> AsyncIterator[ImageFound]:
+        """Search for images using Google Custom Search API"""
+        
+        if not self.credentials['enabled']:
+            logger.warning("Google Custom Search API not configured")
+            return
+        
+        try:
+            # Google Custom Search API endpoint
+            base_url = "https://customsearch.googleapis.com/customsearch/v1"
+            
+            results_per_page = min(10, max_results)  # Google allows max 10 per request
+            start_index = 1
+            
+            while max_results > 0:
+                params = {
+                    'key': self.credentials['api_key'],
+                    'cx': self.credentials['search_engine_id'],
+                    'q': search_query,
+                    'searchType': 'image',
+                    'num': min(results_per_page, max_results),
+                    'start': start_index
+                }
+                
+                async with self.session.get(base_url, params=params) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        items = data.get('items', [])
+                        
+                        if not items:
+                            break
+                        
+                        for item in items:
+                            if max_results <= 0:
+                                break
+                            
+                            yield ImageFound(
+                                url=item.get('link', ''),
+                                source_page_url=item.get('image', {}).get('contextLink', ''),
+                                platform=self.platform,
+                                alt_text=item.get('title', ''),
+                                context_text=item.get('snippet', ''),
+                                found_at=datetime.now()
+                            )
+                            max_results -= 1
+                        
+                        start_index += len(items)
+                        
+                        # Rate limiting
+                        await asyncio.sleep(1)
+                    
+                    elif response.status == 403:
+                        logger.error("Google API quota exceeded or invalid credentials")
+                        break
+                    else:
+                        logger.error(f"Google Search API error: {response.status}")
+                        break
+                        
+        except Exception as e:
+            logger.error(f"Error with Google Custom Search: {str(e)}")
+
+
+class BingSearchCrawler(PlatformCrawler):
+    """Crawler using Bing Search API (FREE: 1,000 calls/month)"""
+    
+    def __init__(self, config: CrawlConfig):
+        super().__init__(config)
+        self.platform = "bing_search"
+        self.credentials = get_search_engine_credentials()['bing']
+    
+    async def crawl_images(self, search_query: str, max_results: int = 50) -> AsyncIterator[ImageFound]:
+        """Search for images using Bing Search API"""
+        
+        if not self.credentials['enabled']:
+            logger.warning("Bing Search API not configured")
+            return
+        
+        try:
+            # Bing Image Search API endpoint
+            url = f"{self.credentials['endpoint']}images/search"
+            
+            headers = {
+                'Ocp-Apim-Subscription-Key': self.credentials['api_key'],
+                'User-Agent': self.config.user_agent
+            }
+            
+            offset = 0
+            count = min(50, max_results)  # Bing allows max 150 per request
+            
+            while max_results > 0:
+                params = {
+                    'q': search_query,
+                    'count': min(count, max_results),
+                    'offset': offset
+                }
+                
+                async with self.session.get(url, headers=headers, params=params) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        images = data.get('value', [])
+                        
+                        if not images:
+                            break
+                        
+                        for image in images:
+                            if max_results <= 0:
+                                break
+                            
+                            yield ImageFound(
+                                url=image.get('contentUrl', ''),
+                                source_page_url=image.get('hostPageUrl', ''),
+                                platform=self.platform,
+                                alt_text=image.get('name', ''),
+                                context_text=image.get('hostPageDisplayUrl', ''),
+                                found_at=datetime.now()
+                            )
+                            max_results -= 1
+                        
+                        offset += len(images)
+                        
+                        # Rate limiting
+                        await asyncio.sleep(0.5)
+                    
+                    elif response.status == 403:
+                        logger.error("Bing API quota exceeded or invalid credentials")
+                        break
+                    else:
+                        logger.error(f"Bing Search API error: {response.status}")
+                        break
+                        
+        except Exception as e:
+            logger.error(f"Error with Bing Search: {str(e)}")
+
+
 class RedditCrawler(PlatformCrawler):
-    """Crawler for Reddit (using official API when possible)"""
+    """Crawler for Reddit using official API (FREE: 1,000 requests/minute)"""
     
     def __init__(self, config: CrawlConfig):
         super().__init__(config)
         self.platform = "reddit"
+        self.credentials = get_social_media_credentials()['reddit']
+        self.access_token = None
     
     async def crawl_images(self, search_query: str, max_results: int = 50) -> AsyncIterator[ImageFound]:
         """Crawl Reddit for images using official API or public endpoints"""

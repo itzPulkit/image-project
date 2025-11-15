@@ -1,0 +1,579 @@
+===============================================================================
+AI-POWERED IMAGE/VIDEO LEAK DETECTION SYSTEM - API REQUIREMENTS
+===============================================================================
+Generated: 2025-10-01 23:15:57 UTC
+System: Free APIs and Search Engines for Full Functionality
+
+===============================================================================
+🔑 REQUIRED FREE API KEYS AND SEARCH ENGINES
+===============================================================================
+
+This document outlines all the FREE API keys and search engines needed to make 
+the Image/Video Leak Detection System fully functional. All listed services 
+offer free tiers that are sufficient for development and moderate usage.
+
+===============================================================================
+📊 OVERVIEW - TOTAL API KEYS NEEDED: 8-10
+===============================================================================
+
+CATEGORY BREAKDOWN:
+1. Search Engines: 3-4 APIs
+2. Social Media Platforms: 3 APIs  
+3. AI/ML Services: 2-3 APIs
+4. Utility Services: 1-2 APIs
+
+ESTIMATED MONTHLY COST: $0 (All free tiers)
+SETUP TIME: 2-3 hours total
+RATE LIMITS: Varies per service (detailed below)
+
+===============================================================================
+🔍 1. SEARCH ENGINES (3-4 APIs REQUIRED)
+===============================================================================
+
+1.1 GOOGLE CUSTOM SEARCH ENGINE API
+-----------------------------------
+PURPOSE: Primary web search for image detection across websites
+API ENDPOINT: https://customsearch.googleapis.com/customsearch/v1
+FREE TIER: 100 searches/day
+COST: Free
+SETUP: Google Cloud Console + Custom Search Engine
+
+REQUIRED FOR:
+- General web image searches
+- Website content scanning
+- Reverse image searches
+- Public forum searches
+
+REGISTRATION:
+1. Go to https://developers.google.com/custom-search/v1/introduction
+2. Create Google Cloud Project
+3. Enable Custom Search API
+4. Create Custom Search Engine at https://cse.google.com/cse/
+5. Get API Key from Google Cloud Console
+
+CONFIGURATION:
+- Search Engine ID: Required
+- API Key: Required  
+- Search Type: Image search enabled
+- Sites to Search: Configure for broad web search
+
+RATE LIMITS:
+- 100 queries/day (free)
+- 10,000 queries/day (paid - $5 per 1000 queries)
+
+1.2 BING SEARCH API
+-------------------
+PURPOSE: Alternative search engine for broader coverage
+API ENDPOINT: https://api.bing.microsoft.com/v7.0/search
+FREE TIER: 1,000 calls/month
+COST: Free
+SETUP: Microsoft Azure Cognitive Services
+
+REQUIRED FOR:
+- Backup search when Google limits are reached
+- Different search algorithm results
+- Image search capabilities
+- News and web search
+
+REGISTRATION:
+1. Go to https://azure.microsoft.com/en-us/services/cognitive-services/bing-web-search-api/
+2. Create Microsoft Azure account (free tier)
+3. Create Bing Search v7 resource
+4. Get subscription key
+
+CONFIGURATION:
+- Subscription Key: Required
+- Endpoint: https://api.bing.microsoft.com/v7.0/
+- Market: en-US (or your preferred market)
+
+RATE LIMITS:
+- 1,000 transactions/month (free)
+- 3 transactions/second
+
+1.3 DUCKDUCKGO INSTANT ANSWER API
+---------------------------------
+PURPOSE: Privacy-focused search without API keys
+API ENDPOINT: https://api.duckduckgo.com/
+FREE TIER: Unlimited (with rate limiting)
+COST: Free
+SETUP: No registration required
+
+REQUIRED FOR:
+- Privacy-focused searches
+- Backup search option
+- No API key required
+- Simple JSON responses
+
+REGISTRATION: None required
+
+CONFIGURATION:
+- No API key needed
+- Rate limiting: Self-imposed reasonable limits
+- Format: JSON
+- Safe search: Moderate
+
+RATE LIMITS:
+- No official limits, but respect fair use
+- Recommend 1 request per second
+
+1.4 SEARX (OPTIONAL - SELF-HOSTED)
+----------------------------------
+PURPOSE: Self-hosted metasearch engine
+API ENDPOINT: Various public instances or self-hosted
+FREE TIER: Unlimited (self-hosted)
+COST: Free
+SETUP: Docker deployment or use public instance
+
+REQUIRED FOR:
+- Complete privacy
+- No API key restrictions
+- Aggregated results from multiple search engines
+- Custom filtering and ranking
+
+REGISTRATION: None (if using public instance)
+SETUP: Docker container or use https://searx.space/ public instances
+
+===============================================================================
+📱 2. SOCIAL MEDIA PLATFORM APIs (3 REQUIRED)
+===============================================================================
+
+2.1 REDDIT API
+---------------
+PURPOSE: Search Reddit posts, comments, and images
+API ENDPOINT: https://www.reddit.com/dev/api/
+FREE TIER: 1,000 requests/minute
+COST: Free
+SETUP: Reddit app registration
+
+REQUIRED FOR:
+- Subreddit image searches
+- Post content analysis
+- Comment thread searches
+- User submission history
+
+REGISTRATION:
+1. Go to https://www.reddit.com/prefs/apps
+2. Create new app (script type)
+3. Get client_id and client_secret
+4. Use OAuth2 for authentication
+
+CONFIGURATION:
+- Client ID: Required
+- Client Secret: Required
+- User Agent: Required (unique identifier)
+- OAuth2 endpoint: https://www.reddit.com/api/v1/access_token
+
+RATE LIMITS:
+- 1,000 requests per minute
+- OAuth2 required for higher limits
+- Read-only operations preferred
+
+2.2 YOUTUBE DATA API v3
+-----------------------
+PURPOSE: Search YouTube videos, thumbnails, and metadata
+API ENDPOINT: https://www.googleapis.com/youtube/v3/
+FREE TIER: 10,000 units/day
+COST: Free
+SETUP: Google Cloud Console
+
+REQUIRED FOR:
+- Video thumbnail searches
+- Video metadata analysis
+- Channel content scanning
+- Playlist searches
+
+REGISTRATION:
+1. Go to Google Cloud Console
+2. Enable YouTube Data API v3
+3. Create credentials (API key)
+4. Configure quota and restrictions
+
+CONFIGURATION:
+- API Key: Required
+- Project ID: Required
+- Quota: 10,000 units/day
+- Search operation: ~100 units per request
+
+RATE LIMITS:
+- 10,000 quota units/day (free)
+- Search costs 100 units per request
+- Approximately 100 searches/day
+
+2.3 TWITTER API v2 (BASIC TIER)
+-------------------------------
+PURPOSE: Search tweets, media, and user timelines
+API ENDPOINT: https://api.twitter.com/2/
+FREE TIER: 500,000 tweets/month
+COST: Free (Basic tier)
+SETUP: Twitter Developer Account
+
+REQUIRED FOR:
+- Tweet image searches
+- Media attachment analysis
+- User timeline scanning
+- Hashtag monitoring
+
+REGISTRATION:
+1. Apply for Twitter Developer Account at https://developer.twitter.com/
+2. Create new app in Developer Portal
+3. Get Bearer Token for API v2
+4. Configure app permissions
+
+CONFIGURATION:
+- Bearer Token: Required
+- App ID: Required
+- Client ID/Secret: For advanced features
+- Webhook URL: For real-time updates (optional)
+
+RATE LIMITS:
+- 500,000 tweets/month (read)
+- 300 requests per 15-minute window
+- Media searches included in tweet volume
+
+===============================================================================
+🤖 3. AI/ML SERVICES (2-3 APIS REQUIRED)
+===============================================================================
+
+3.1 HUGGING FACE INFERENCE API
+------------------------------
+PURPOSE: AI model inference for image analysis and embeddings
+API ENDPOINT: https://api-inference.huggingface.co/
+FREE TIER: 30,000 characters/month + rate limits
+COST: Free
+SETUP: Hugging Face account
+
+REQUIRED FOR:
+- CLIP model for image-text similarity
+- Image classification models
+- Text analysis for content matching
+- Custom model deployment
+
+REGISTRATION:
+1. Create account at https://huggingface.co/
+2. Generate API token in settings
+3. Access Inference API documentation
+4. Choose models from model hub
+
+CONFIGURATION:
+- API Token: Required
+- Model endpoints: Various (CLIP, ResNet, etc.)
+- Input formats: Images, text, JSON
+- Response formats: JSON embeddings/classifications
+
+RATE LIMITS:
+- 30,000 characters/month (text)
+- Rate limiting on requests
+- Free models available
+- Paid models require credits
+
+MODELS TO USE:
+- openai/clip-vit-base-patch32 (image-text similarity)
+- microsoft/resnet-50 (image classification)
+- sentence-transformers/all-MiniLM-L6-v2 (text embeddings)
+
+3.2 ROBOFLOW INFERENCE API
+--------------------------
+PURPOSE: Computer vision models and object detection
+API ENDPOINT: https://detect.roboflow.com/
+FREE TIER: 1,000 predictions/month
+COST: Free
+SETUP: Roboflow account
+
+REQUIRED FOR:
+- Object detection in images
+- Custom model deployment
+- Image preprocessing
+- Annotation and labeling
+
+REGISTRATION:
+1. Sign up at https://roboflow.com/
+2. Create new project
+3. Get API key from project settings
+4. Upload sample images for testing
+
+CONFIGURATION:
+- API Key: Required
+- Project Name: Required
+- Model Version: Specify version
+- Confidence Threshold: Adjustable
+
+RATE LIMITS:
+- 1,000 predictions/month (free)
+- Real-time inference
+- Custom model training available
+
+3.3 ANTHROPIC CLAUDE API (OPTIONAL)
+-----------------------------------
+PURPOSE: Advanced text analysis and content understanding
+API ENDPOINT: https://api.anthropic.com/
+FREE TIER: Limited free credits
+COST: Free tier available
+SETUP: Anthropic account
+
+REQUIRED FOR:
+- Content analysis and moderation
+- Text similarity comparison
+- Context understanding
+- Report generation
+
+REGISTRATION:
+1. Sign up at https://console.anthropic.com/
+2. Get API key
+3. Review usage limits
+4. Set up billing (free tier available)
+
+CONFIGURATION:
+- API Key: Required
+- Model: claude-3-haiku (most cost-effective)
+- Max tokens: Configure per request
+- Temperature: 0.3 for consistent results
+
+===============================================================================
+🛠️ 4. UTILITY SERVICES (1-2 APIS)
+===============================================================================
+
+4.1 PASTEBIN API (OR GITHUB GIST)
+---------------------------------
+PURPOSE: Store generated reports and logs
+API ENDPOINT: https://pastebin.com/doc_api
+FREE TIER: 25 pastes/day (guest), unlimited (user)
+COST: Free
+SETUP: Pastebin account
+
+REQUIRED FOR:
+- Storing scan reports
+- Sharing removal requests
+- Log storage and sharing
+- Template storage
+
+REGISTRATION:
+1. Create account at https://pastebin.com/
+2. Get API key from https://pastebin.com/doc_api
+3. Note user key for authenticated requests
+
+CONFIGURATION:
+- API Key: Required
+- User Key: Required for private pastes
+- Paste Privacy: Private recommended
+- Paste Expiration: Configurable
+
+ALTERNATIVE - GITHUB GIST API:
+- Endpoint: https://api.github.com/gists
+- Free tier: Unlimited public gists
+- Authentication: GitHub token
+- Better for structured data
+
+4.2 WEBHOOK.SITE (OPTIONAL)
+---------------------------
+PURPOSE: Testing webhooks and API responses
+API ENDPOINT: https://webhook.site/
+FREE TIER: Unlimited
+COST: Free
+SETUP: No registration required
+
+REQUIRED FOR:
+- Testing API integrations
+- Debugging webhook responses
+- Development and testing
+- Real-time request inspection
+
+REGISTRATION: None required
+ACCESS: Generate unique URL at https://webhook.site/
+
+===============================================================================
+⚙️ BACKEND CONFIGURATION SETUP
+===============================================================================
+
+ENVIRONMENT VARIABLES (.env file):
+----------------------------------
+# Search Engine APIs
+GOOGLE_CUSTOM_SEARCH_API_KEY=your_google_api_key
+GOOGLE_CUSTOM_SEARCH_ENGINE_ID=your_search_engine_id
+BING_SEARCH_API_KEY=your_bing_subscription_key
+BING_SEARCH_ENDPOINT=https://api.bing.microsoft.com/v7.0/
+
+# Social Media APIs  
+REDDIT_CLIENT_ID=your_reddit_client_id
+REDDIT_CLIENT_SECRET=your_reddit_client_secret
+REDDIT_USER_AGENT=ImageLeakDetector/1.0
+YOUTUBE_API_KEY=your_youtube_api_key
+TWITTER_BEARER_TOKEN=your_twitter_bearer_token
+
+# AI/ML Services
+HUGGINGFACE_API_TOKEN=your_huggingface_token
+ROBOFLOW_API_KEY=your_roboflow_api_key
+ANTHROPIC_API_KEY=your_anthropic_api_key  # Optional
+
+# Utility Services
+PASTEBIN_API_KEY=your_pastebin_api_key
+PASTEBIN_USER_KEY=your_pastebin_user_key
+
+# Application Settings
+FLASK_ENV=development
+SECRET_KEY=your_secret_key
+DATABASE_URL=sqlite:///app.db
+
+CONFIG VALIDATION:
+-----------------
+Create a config validation script to check all API keys are working:
+
+```python
+import requests
+import os
+from datetime import datetime
+
+def validate_api_keys():
+    results = {}
+    
+    # Test Google Custom Search
+    try:
+        url = f"https://customsearch.googleapis.com/customsearch/v1"
+        params = {
+            'key': os.getenv('GOOGLE_CUSTOM_SEARCH_API_KEY'),
+            'cx': os.getenv('GOOGLE_CUSTOM_SEARCH_ENGINE_ID'),
+            'q': 'test'
+        }
+        response = requests.get(url, params=params)
+        results['google_search'] = response.status_code == 200
+    except Exception as e:
+        results['google_search'] = False
+    
+    # Test other APIs similarly...
+    
+    return results
+```
+
+===============================================================================
+📋 USAGE LIMITS AND QUOTAS SUMMARY
+===============================================================================
+
+DAILY LIMITS:
+- Google Custom Search: 100 searches/day
+- Bing Search: ~33 searches/day (1,000/month)
+- DuckDuckGo: Unlimited (fair use)
+- Reddit API: 1,440,000 requests/day (1,000/min)
+- YouTube API: ~100 searches/day (10,000 units)
+- Twitter API: Variable (500k tweets/month)
+- Hugging Face: Variable based on usage
+- Roboflow: ~33 predictions/day (1,000/month)
+
+RECOMMENDED USAGE STRATEGY:
+- Implement API rotation for search engines
+- Cache results to minimize API calls
+- Use rate limiting in application
+- Implement exponential backoff for errors
+- Monitor quota usage and implement alerts
+
+===============================================================================
+🔒 SECURITY BEST PRACTICES
+===============================================================================
+
+API KEY MANAGEMENT:
+- Store all API keys in environment variables
+- Never commit API keys to version control
+- Use .env files for local development
+- Implement key rotation schedule
+- Monitor API usage for anomalies
+
+REQUEST SECURITY:
+- Implement request signing where supported
+- Use HTTPS for all API calls
+- Validate SSL certificates
+- Implement request logging
+- Set appropriate timeouts
+
+RATE LIMITING:
+- Implement client-side rate limiting
+- Use exponential backoff for retries
+- Cache responses to reduce API calls
+- Monitor quota usage
+- Implement circuit breaker pattern
+
+===============================================================================
+🚀 IMPLEMENTATION PRIORITY
+===============================================================================
+
+PHASE 1 (ESSENTIAL - MVP):
+1. Google Custom Search API ⭐⭐⭐
+2. Reddit API ⭐⭐⭐
+3. Hugging Face API ⭐⭐⭐
+
+PHASE 2 (ENHANCED FUNCTIONALITY):
+4. YouTube API ⭐⭐
+5. Bing Search API ⭐⭐
+6. Roboflow API ⭐⭐
+
+PHASE 3 (OPTIONAL FEATURES):
+7. Twitter API ⭐
+8. DuckDuckGo API ⭐
+9. Anthropic Claude API ⭐
+10. Pastebin API ⭐
+
+===============================================================================
+💰 COST ANALYSIS (ALL FREE TIERS)
+===============================================================================
+
+SETUP COST: $0
+MONTHLY COST: $0
+POTENTIAL PAID UPGRADES (Optional):
+- Google Custom Search: $5 per 1,000 additional queries
+- Bing Search: $3 per 1,000 transactions
+- YouTube API: $0.50 per 1M quota units
+- Hugging Face Pro: $9/month for higher limits
+- Roboflow Pro: $20/month for more predictions
+
+TOTAL MONTHLY COST FOR MODERATE USAGE: $0-50
+(Only if free tiers are exceeded)
+
+===============================================================================
+📞 SUPPORT AND DOCUMENTATION
+===============================================================================
+
+API DOCUMENTATION LINKS:
+- Google Custom Search: https://developers.google.com/custom-search/v1/introduction
+- Bing Search: https://docs.microsoft.com/en-us/bing/search-apis/
+- Reddit API: https://www.reddit.com/dev/api/
+- YouTube API: https://developers.google.com/youtube/v3
+- Twitter API: https://developer.twitter.com/en/docs/twitter-api
+- Hugging Face: https://huggingface.co/docs/api-inference/index
+- Roboflow: https://docs.roboflow.com/api-reference/inference
+
+COMMUNITY SUPPORT:
+- Stack Overflow tags for each API
+- GitHub repositories with examples
+- Discord/Slack communities
+- Official forums and help centers
+
+===============================================================================
+🏁 GETTING STARTED CHECKLIST
+===============================================================================
+
+□ Create Google Cloud account and enable Custom Search API
+□ Set up Bing Search API in Azure
+□ Register Reddit app and get credentials
+□ Enable YouTube Data API v3
+□ Apply for Twitter Developer account
+□ Create Hugging Face account and get token
+□ Sign up for Roboflow and create project
+□ Set up environment variables in .env file
+□ Test all API keys with validation script
+□ Implement rate limiting in application
+□ Set up monitoring and logging
+□ Create backup plans for quota limits
+
+ESTIMATED SETUP TIME: 2-3 hours
+DIFFICULTY LEVEL: Beginner to Intermediate
+TECHNICAL REQUIREMENTS: Basic understanding of APIs and environment variables
+
+===============================================================================
+END OF API REQUIREMENTS DOCUMENT
+===============================================================================
+
+This document provides everything needed to set up all required APIs and 
+search engines for the AI-Powered Image/Video Leak Detection System using 
+only FREE services and API keys.
+
+All services listed offer sufficient free tiers for development, testing, 
+and moderate production usage without any upfront costs.
+
+Last Updated: 2025-10-01 23:15:57 UTC
